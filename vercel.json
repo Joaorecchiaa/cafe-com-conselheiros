@@ -1,0 +1,7 @@
+{
+  "functions": { "api/index.py": { "maxDuration": 60 } },
+  "rewrites": [
+    { "source": "/api/dados", "destination": "/api/index" },
+    { "source": "/crn-versao", "destination": "/api/index?r=versao" }
+  ]
+}

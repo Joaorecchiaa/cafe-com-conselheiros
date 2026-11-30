@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAFÉ COM CONSELHEIRO</title>
+<style>
+  :root{--bg:#f6f5f2;--card:#fff;--ink:#1f1e1c;--mut:#6b6862;--line:#e4e1da;--acc:#6b4a2e;--pos:#2f6b3a;--neg:#9a2f2f;}
+  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  header{padding:22px 28px 10px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+  h1{margin:0;font-size:22px;letter-spacing:.06em;color:var(--acc)} .sub{color:var(--mut);font-size:12px;margin-top:4px}
+  button{background:var(--acc);color:#fff;border:0;border-radius:6px;padding:8px 14px;font-weight:600;cursor:pointer} button:disabled{opacity:.5}
+  main{padding:0 28px 32px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0 18px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+  .kpi .l{color:var(--mut);font-size:12px} .kpi .v{font-size:clamp(16px,1.45vw,21px);white-space:nowrap;font-weight:650;margin-top:2px;font-variant-numeric:tabular-nums} .kpi .s{color:var(--mut);font-size:11px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:8px;margin-bottom:16px;overflow:auto}
+  .card h2{font-size:14px;margin:0;padding:12px 14px;border-bottom:1px solid var(--line)}
+  table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+  th{font-size:11px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.03em;background:#fbfaf8;position:sticky;top:0}
+  td:first-child,th:first-child,.tl{text-align:left}
+  tr.et{cursor:pointer} tr.et:hover td{background:#faf7f2} tr.sel td{background:#f3ece3}
+  tfoot td{font-weight:650;background:#fbfaf8}
+  .pos{color:var(--pos)} .neg{color:var(--neg)}
+  .det{display:grid;grid-template-columns:1fr 1fr;gap:16px} @media(max-width:900px){.det{grid-template-columns:1fr}}
+  .tag{display:inline-block;padding:1px 7px;border-radius:10px;font-size:11px;border:1px solid var(--line)}
+  .t-Venda{border-color:var(--pos);color:var(--pos)} .t-Perdido{border-color:var(--neg);color:var(--neg)}
+  .regras{font-size:12px;color:var(--mut);margin:0;padding:10px 14px 12px 30px} .regras li{margin:3px 0}
+  .carimbo{font-size:11px;color:var(--mut);margin-top:6px}
+  .aviso{background:#fff7e6;border:1px solid #f0d9a8;border-radius:8px;padding:10px 14px;margin:12px 0}
+  input[type=search]{border:1px solid var(--line);border-radius:6px;padding:6px 10px;margin:10px 14px;width:260px}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>CAFÉ COM CONSELHEIRO</h1>
+    <div class="sub">Leads com etiqueta <b>CAFE-</b> no Pipedrive · vendas, receita, status e ROI</div>
+    <div class="carimbo" id="carimbo">carregando…</div>
+  </div>
+  <button id="btn" onclick="carregar(true)">Atualizar painel</button>
+</header>
+<main>
+  <div id="erro"></div>
+  <div class="kpis" id="kpis"></div>
+
+  <div class="card">
+    <h2>Por etiqueta <span class="sub">(clique numa linha para ver o detalhe)</span></h2>
+    <table id="tab"><thead><tr>
+      <th>Etiqueta</th><th>Data do Café</th><th>Leads</th><th>Custo</th><th>Vendas</th><th>Conv. %</th>
+      <th>Receita bruta</th><th>Receita c/ mult.</th><th>ROI bruto</th><th>ROI c/ mult.</th>
+      <th>Abertos</th><th>Perdidos</th><th>Ganho antes</th><th>Fora do total</th>
+    </tr></thead><tbody></tbody><tfoot></tfoot></table>
+  </div>
+
+  <div id="detalhe"></div>
+
+  <div class="card">
+    <h2>Regras deste painel</h2>
+    <ul class="regras">
+      <li><b>Regras oficiais da CRN:</b> fuso de Brasília (R0), venda de valor zero é cortesia e não conta (R4), só soma valor em reais (R3), venda automática fica fora do total (G1), abertos na posição de hoje (M9), perdidos pelo status atual (M8).</li>
+      <li><b>Só deste painel (não estão na CRN):</b></li>
+      <li>Lead do Café = negócio com etiqueta que começa com <b>CAFE-</b>. Etiqueta nova com esse prefixo entra sozinha.</li>
+      <li>Data do Café = data no nome da etiqueta (CAFE-DDMMAA). Sufixo como -V2 fica na mesma data.</li>
+      <li>Custo = R$ 0,62 por lead <b>por etiqueta</b>: lead com duas etiquetas CAFE- custa duas vezes.</li>
+      <li>Venda do Café = ganho com data igual ou depois da data do Café. Ganho anterior aparece como "Ganho antes" e não entra.</li>
+      <li>ROI = (receita − custo) ÷ custo, no bruto e com multiplicador. No total geral, cada venda conta uma vez só (por isso a soma das linhas pode passar do total).</li>
+    </ul>
+  </div>
+</main>
+<script>
+const brl = v => v==null?'—':v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const brl0 = v => v==null?'—':v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const num = v => v==null?'—':v.toLocaleString('pt-BR');
+const dec = v => v==null?'—':v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const roi = v => v==null?'—':`<span class="${v>=0?'pos':'neg'}">${dec(v)}</span>`;
+const dt  = s => s? s.split('-').reverse().join('/') : '—';
+const esc = s => String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let D=null, sel=null;
+
+async function carregar(forcar){
+  const b=document.getElementById('btn'); b.disabled=true; b.textContent='Atualizando…';
+  document.getElementById('erro').innerHTML='';
+  try{
+    const r=await fetch('/api/dados'+(forcar?'?forcar=1':''));
+    const j=await r.json();
+    if(j.erro) throw new Error(j.erro);
+    D=j; render();
+  }catch(e){ document.getElementById('erro').innerHTML=`<div class="aviso">Não consegui carregar: ${esc(e.message)}</div>`; }
+  b.disabled=false; b.textContent='Atualizar painel';
+}
+
+function render(){
+  const t=D.total;
+  document.getElementById('carimbo').textContent =
+    `CRN ${D.crn} · Vendas: data de ganho ≥ data do Café · Valor: bruto e c/ multiplicador · Abertos: posição atual · Recorte: todos os donos · Custo: R$ ${dec(D.custo_lead)}/lead por etiqueta · Busca desde ${D.busca_desde} · Atualizado: ${D.atualizado}`;
+  const k=[
+    ['Leads únicos',num(t.leads_unicos),`${num(t.etiquetagens)} etiquetagens`],
+    ['Custo',brl(t.custo),`${num(t.etiquetagens)} × R$ ${dec(D.custo_lead)}`],
+    ['Vendas',num(t.vendas),''],
+    ['Receita bruta',brl0(t.receita_bruta),''],
+    ['Receita c/ mult.',brl0(t.receita_mult),''],
+    ['ROI bruto',roi(t.roi_bruto),'(receita − custo) ÷ custo'],
+    ['ROI c/ mult.',roi(t.roi_mult),''],
+    ['Abertos / Perdidos',`${num(t.abertos)} / ${num(t.perdidos)}`,'posição atual'],
+  ];
+  document.getElementById('kpis').innerHTML=k.map(([l,v,s])=>`<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join('');
+  const tb=document.querySelector('#tab tbody');
+  tb.innerHTML=D.etiquetas.map(L=>`<tr class="et ${sel===L.id?'sel':''}" onclick="detalhe(${L.id})">
+    <td>${esc(L.etiqueta)}</td><td>${dt(L.data)}</td><td>${num(L.leads)}</td><td>${brl(L.custo)}</td>
+    <td>${num(L.vendas)}</td><td>${dec(L.conversao)}</td><td>${brl(L.receita_bruta)}</td><td>${brl(L.receita_mult)}</td>
+    <td>${roi(L.roi_bruto)}</td><td>${roi(L.roi_mult)}</td><td>${num(L.abertos)}</td><td>${num(L.perdidos)}</td>
+    <td>${num(L.ganho_antes)}</td><td>${num(L.fora_total)}</td></tr>`).join('');
+  document.querySelector('#tab tfoot').innerHTML=`<tr><td>Total (venda única)</td><td></td><td>${num(t.etiquetagens)}</td><td>${brl(t.custo)}</td>
+    <td>${num(t.vendas)}</td><td></td><td>${brl(t.receita_bruta)}</td><td>${brl(t.receita_mult)}</td><td>${roi(t.roi_bruto)}</td><td>${roi(t.roi_mult)}</td>
+    <td>${num(t.abertos)}</td><td>${num(t.perdidos)}</td><td></td><td></td></tr>`;
+  if(sel) detalhe(sel,true);
+}
+
+function detalhe(id,manter){
+  if(!manter && sel===id){ sel=null; document.getElementById('detalhe').innerHTML=''; render(); return; }
+  const L=D.etiquetas.find(x=>x.id===id); if(!L) return;
+  if(sel!==id){ sel=id; render(); return; }
+  const lin = arr => arr.length? arr.map(([k,v])=>`<tr><td>${esc(k)}</td><td>${num(v)}</td></tr>`).join('') : '<tr><td colspan="2" class="tl">—</td></tr>';
+  document.getElementById('detalhe').innerHTML=`
+  <div class="det">
+    <div class="card"><h2>${esc(L.etiqueta)} · Abertos por funil e etapa</h2><table><thead><tr><th>Funil · Etapa</th><th>Leads</th></tr></thead><tbody>${lin(L.por_etapa)}</tbody></table></div>
+    <div class="card"><h2>${esc(L.etiqueta)} · Perdidos por motivo</h2><table><thead><tr><th>Motivo</th><th>Leads</th></tr></thead><tbody>${lin(L.por_motivo)}</tbody></table></div>
+  </div>
+  <div class="card"><h2>${esc(L.etiqueta)} · Leads (${num(L.leads)})</h2>
+    <input type="search" placeholder="Buscar negócio ou dono…" oninput="filtrar(this.value)">
+    <table id="lista"><thead><tr><th>Negócio</th><th class="tl">Dono</th><th class="tl">Funil · Etapa</th><th class="tl">Situação</th><th>Valor bruto</th><th>Valor c/ mult.</th><th>Ganho</th><th>Perda</th></tr></thead>
+    <tbody>${L.lista.map(x=>`<tr><td><a href="https://boardacademy.pipedrive.com/deal/${x.id}" target="_blank">${esc(x.titulo)}</a></td>
+      <td class="tl">${esc(x.dono)}</td><td class="tl">${esc(x.funil)} · ${esc(x.etapa)}</td>
+      <td class="tl"><span class="tag t-${esc(x.situacao.split(' ')[0])}">${esc(x.situacao)}</span></td>
+      <td>${brl(x.bruto)}</td><td>${brl(x.mult)}</td><td>${dt(x.ganho)}</td><td>${dt(x.perda)}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function filtrar(q){ q=q.toLowerCase(); document.querySelectorAll('#lista tbody tr').forEach(tr=>tr.style.display=tr.textContent.toLowerCase().includes(q)?'':'none'); }
+carregar(false);
+</script>
+</body>
+</html>
