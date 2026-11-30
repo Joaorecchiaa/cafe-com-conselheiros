@@ -58,8 +58,8 @@ if _COMMIT_CRN:
 #   P-CC4  Custo = R$ 0,62 por lead POR ETIQUETA (lead com 2 etiquetas CAFE- custa 2 × 0,62).
 #   P-CC5  Venda do Café = ganho (regras CRN) com data de ganho ≥ data do Café da etiqueta.
 #          Ganho anterior ao Café aparece como "Já era ganho antes".
-#   P-CC6  ROI = (receita − custo) ÷ custo, número com 2 casas, sem "%". Calculado no bruto
-#          e no c/ multiplicador. No total, a receita conta cada negócio uma vez só.
+#   P-CC6  ROI = (receita bruta − custo) ÷ custo, número com 2 casas, sem "%". Calculado
+#          só no bruto. No total, a receita conta cada negócio uma vez só.
 # ══════════════════════════════════════════════════════════════
 import json
 import re
@@ -249,7 +249,6 @@ def montar() -> dict:
         L["receita_bruta"] = _r(L["receita_bruta"])
         L["receita_mult"] = _r(L["receita_mult"])
         L["roi_bruto"] = _roi(L["receita_bruta"], custo)
-        L["roi_mult"] = _roi(L["receita_mult"], custo)
         L["conversao"] = _r(100 * L["vendas"] / L["leads"]) if L["leads"] else None
         L["por_etapa"] = sorted(L["por_etapa"].items(), key=lambda x: -x[1])
         L["por_motivo"] = sorted(L["por_motivo"].items(), key=lambda x: -x[1])
@@ -265,7 +264,7 @@ def montar() -> dict:
         "vendas": len(vendas_total),
         "receita_bruta": _r(rb), "receita_mult": _r(rm),
         "custo": _r(custo_total),
-        "roi_bruto": _roi(rb, custo_total), "roi_mult": _roi(rm, custo_total),
+        "roi_bruto": _roi(rb, custo_total),
         "abertos": sum(1 for d in deals if d["id"] in abertos_ids),
         "perdidos": sum(1 for d in deals if d.get("status") == "lost"),
     }
