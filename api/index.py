@@ -76,8 +76,13 @@ from crn.regras.g1_ganho_automatico import eh_automatico
 from crn.regras.m9_deal_aberto import abertos
 from crn.regras.r3_moeda import em_brl
 from crn.regras.r4_cortesia import eh_cortesia
+from crn.regras.g2_produto import produto
+from crn.regras.g5_parcelas import parcelas
 
 PREFIXO = "CAFE-"
+# Etiquetas do Café que NÃO seguem o padrão CAFE-DDMMAA: nome exato → data do Café (AAAA-MM-DD).
+# Ex.: {"CONSELHEIRO ESPECIAL": "2026-12-09"}
+ETIQUETAS_EXTRAS = {}
 CUSTO_LEAD = 0.62
 FOLGA_DIAS = 7
 CACHE_SEG = 600
@@ -100,10 +105,23 @@ def _data_da_etiqueta(nome: str) -> date | None:
 def _etiquetas_cafe() -> dict:
     """id (int) → {nome, data}. P-CC1 e P-CC2."""
     out = {}
+    extras = {k.strip().upper(): v for k, v in ETIQUETAS_EXTRAS.items()}
     for i, nome in pipedrive.opcoes_campo("label").items():
-        if nome.strip().upper().startswith(PREFIXO):
-            out[int(i)] = {"nome": nome.strip(), "data": _data_da_etiqueta(nome)}
+        n = nome.strip()
+        if n.upper().startswith(PREFIXO):
+            out[int(i)] = {"nome": n, "data": _data_da_etiqueta(n)}
+        elif n.upper() in extras:
+            out[int(i)] = {"nome": n, "data": date.fromisoformat(extras[n.upper()])}
     return out
+
+
+def _uid(v):
+    if isinstance(v, dict):
+        v = v.get("id", v.get("value"))
+    try:
+        return int(v)
+    except (TypeError, ValueError):
+        return None
 
 
 def _ids_etiquetas(deal: dict) -> list[int]:
@@ -138,10 +156,14 @@ def montar() -> dict:
 
     # P-CC3 — busca (só GET)
     brutos = pipedrive.deals(updated_since=desde_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
-                             custom_fields=campo("multiplicador"))
+                             custom_fields=",".join(campo(c) for c in (
+                                 "multiplicador", "produto", "nome_produto", "parcelas", "parcelas_lista", "qualificador")))
     deals = [d for d in brutos if set(_ids_etiquetas(d)) & etqs.keys()]
 
     usuarios = pipedrive.usuarios()
+    op_produto = pipedrive.opcoes_campo(campo("nome_produto"))
+    op_parcelas = pipedrive.opcoes_campo(campo("parcelas_lista"))
+    vendas_det = {}
     etapas = pipedrive.etapas()
     funis = pipedrive.funis()
 
@@ -163,6 +185,10 @@ def montar() -> dict:
         etapa = etapas.get(d.get("stage_id"), "—")
         bruto = numero(d.get("value"))
         mult = numero(cf(d, campo("multiplicador")))
+        prod = produto(d, op_produto) or "—"
+        parc = parcelas(d, op_parcelas)
+        sdr = usuarios.get(_uid(cf(d, campo("qualificador"))), "—")
+        motivo = ((d.get("lost_reason") or "").strip() or "Sem motivo") if d.get("status") == "lost" else ""
         for eid in _ids_etiquetas(d):
             if eid not in etqs:
                 continue
@@ -188,6 +214,14 @@ def montar() -> dict:
                     L["vendas"] += 1
                     L["receita_bruta"] += bruto
                     L["receita_mult"] += mult
+                    v = vendas_det.setdefault(d["id"], {
+                        "id": d["id"], "titulo": d.get("title") or "", "etiquetas": [], "data_cafe": None,
+                        "ganho": won.isoformat() if won else None, "dias": None, "closer": dono, "sdr": sdr,
+                        "produto": prod, "parcelas": parc, "funil": funil, "bruto": _r(bruto), "mult": _r(mult)})
+                    v["etiquetas"].append(etqs[eid]["nome"])
+                    if dcafe and (v["data_cafe"] is None or dcafe.isoformat() < v["data_cafe"]):
+                        v["data_cafe"] = dcafe.isoformat()
+                        v["dias"] = (won - dcafe).days if won else None
                     if d["id"] not in ids_venda_total:
                         ids_venda_total.add(d["id"])
                         vendas_total.append((bruto, mult))
@@ -199,10 +233,11 @@ def montar() -> dict:
             elif d.get("status") == "lost":
                 situacao = "Perdido"
                 L["perdidos"] += 1
-                motivo = (d.get("lost_reason") or "Sem motivo").strip() or "Sem motivo"
                 L["por_motivo"][motivo] = L["por_motivo"].get(motivo, 0) + 1
             L["lista"].append({
-                "id": d["id"], "titulo": d.get("title") or "", "dono": dono, "funil": funil,
+                "id": d["id"], "titulo": d.get("title") or "", "dono": dono, "sdr": sdr, "funil": funil, "motivo": motivo,
+                "produto": prod if d.get("status") == "won" else "", "parcelas": parc if d.get("status") == "won" else None,
+                "dias": (won - dcafe).days if (won and dcafe and d.get("status") == "won") else None,
                 "etapa": etapa, "situacao": situacao, "bruto": _r(bruto), "mult": _r(mult),
                 "ganho": won.isoformat() if won else None, "perda": lost.isoformat() if lost else None,
             })
@@ -243,6 +278,8 @@ def montar() -> dict:
         "custo_lead": CUSTO_LEAD,
         "total": total,
         "etiquetas": tabela,
+        "vendas": sorted(vendas_det.values(),
+                         key=lambda x: x["ganho"] or "", reverse=True),
     }
 
 
