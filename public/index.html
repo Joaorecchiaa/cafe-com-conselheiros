@@ -7,30 +7,43 @@
 <style>
   :root{--bg:#f6f5f2;--card:#fff;--ink:#1f1e1c;--mut:#6b6862;--line:#e4e1da;--acc:#6b4a2e;--pos:#2f6b3a;--neg:#9a2f2f;}
   *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  header{padding:22px 28px 10px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
-  h1{margin:0;font-size:22px;letter-spacing:.06em;color:var(--acc)} .sub{color:var(--mut);font-size:12px;margin-top:4px}
-  button{background:var(--acc);color:#fff;border:0;border-radius:6px;padding:8px 14px;font-weight:600;cursor:pointer} button:disabled{opacity:.5}
-  main{padding:0 28px 32px}
-  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0 18px}
+  header{padding:20px 28px 8px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+  h1{margin:0;font-size:22px;letter-spacing:.06em;color:var(--acc)} .sub{color:var(--mut);font-size:12px;font-weight:400}
+  .carimbo{font-size:11px;color:var(--mut);margin-top:4px}
+  button{background:var(--acc);color:#fff;border:0;border-radius:6px;padding:8px 14px;font-weight:600;cursor:pointer;white-space:nowrap}
+  button:disabled{opacity:.5} button.sec{background:#fff;color:var(--acc);border:1px solid var(--acc);padding:6px 12px;font-size:13px}
+  nav{display:flex;gap:4px;padding:0 28px;border-bottom:1px solid var(--line);overflow-x:auto;background:var(--card)}
+  nav a{padding:12px 16px;color:var(--mut);font-weight:600;text-decoration:none;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+  nav a.on{color:var(--acc);border-bottom-color:var(--acc)}
+  .sub-nav{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px}
+  .sub-nav a{padding:6px 12px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);cursor:pointer;font-size:13px}
+  .sub-nav a.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+  main{padding:14px 28px 32px}
+  .filtros{display:flex;gap:10px;align-items:center;margin-bottom:12px;font-size:13px;color:var(--mut)}
+  select,input[type=search]{border:1px solid var(--line);border-radius:6px;padding:6px 10px;background:#fff;font:inherit;color:var(--ink)}
+  input[type=search]{margin:10px 0;width:280px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 14px}
   .kpi{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
   .kpi .l{color:var(--mut);font-size:12px} .kpi .v{font-size:clamp(16px,1.45vw,21px);white-space:nowrap;font-weight:650;margin-top:2px;font-variant-numeric:tabular-nums} .kpi .s{color:var(--mut);font-size:11px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:8px;margin-bottom:16px;overflow:auto}
-  .card h2{font-size:14px;margin:0;padding:12px 14px;border-bottom:1px solid var(--line)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:8px;margin-bottom:16px}
+  .card-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .card-h h2{font-size:14px;margin:0}
+  .rol{overflow:auto;max-height:70vh}
   table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
   th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
-  th{font-size:11px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.03em;background:#fbfaf8;position:sticky;top:0}
+  th{font-size:11px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.03em;background:#fbfaf8;position:sticky;top:0;z-index:1}
   td:first-child,th:first-child,.tl{text-align:left}
-  tr.et{cursor:pointer} tr.et:hover td{background:#faf7f2} tr.sel td{background:#f3ece3}
-  tfoot td{font-weight:650;background:#fbfaf8}
+  tfoot td{font-weight:650;background:#fbfaf8;position:sticky;bottom:0}
   .pos{color:var(--pos)} .neg{color:var(--neg)}
-  .det{display:grid;grid-template-columns:1fr 1fr;gap:16px} @media(max-width:900px){.det{grid-template-columns:1fr}}
+  .dois{display:grid;grid-template-columns:1fr 1fr;gap:16px} @media(max-width:900px){.dois{grid-template-columns:1fr}}
   .tag{display:inline-block;padding:1px 7px;border-radius:10px;font-size:11px;border:1px solid var(--line)}
   .t-Venda{border-color:var(--pos);color:var(--pos)} .t-Perdido{border-color:var(--neg);color:var(--neg)}
   .regras{font-size:12px;color:var(--mut);margin:0;padding:10px 14px 12px 30px} .regras li{margin:3px 0}
-  .carimbo{font-size:11px;color:var(--mut);margin-top:6px}
-  .aviso{background:#fff7e6;border:1px solid #f0d9a8;border-radius:8px;padding:10px 14px;margin:12px 0}
-  input[type=search]{border:1px solid var(--line);border-radius:6px;padding:6px 10px;margin:10px 14px;width:260px}
+  .aviso{background:#fff7e6;border:1px solid #f0d9a8;border-radius:8px;padding:10px 14px;margin:0 0 12px}
+  .vazio{color:var(--mut);text-align:left!important}
+  a.dl{color:var(--acc)}
 </style>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 </head>
 <body>
 <header>
@@ -41,102 +54,190 @@
   </div>
   <button id="btn" onclick="carregar(true)">Atualizar painel</button>
 </header>
+<nav id="meses"></nav>
 <main>
   <div id="erro"></div>
+  <div class="filtros">Etiqueta:
+    <select id="fEtq" onchange="estado.etq=this.value;render()"></select>
+    <span id="fInfo"></span>
+  </div>
   <div class="kpis" id="kpis"></div>
-
-  <div class="card">
-    <h2>Por etiqueta <span class="sub">(clique numa linha para ver o detalhe)</span></h2>
-    <table id="tab"><thead><tr>
-      <th>Etiqueta</th><th>Data do Café</th><th>Leads</th><th>Custo</th><th>Vendas</th><th>Conv. %</th>
-      <th>Receita bruta</th><th>Receita c/ mult.</th><th>ROI bruto</th><th>ROI c/ mult.</th>
-      <th>Abertos</th><th>Perdidos</th><th>Ganho antes</th><th>Fora do total</th>
-    </tr></thead><tbody></tbody><tfoot></tfoot></table>
-  </div>
-
-  <div id="detalhe"></div>
-
-  <div class="card">
-    <h2>Regras deste painel</h2>
-    <ul class="regras">
-      <li><b>Regras oficiais da CRN:</b> fuso de Brasília (R0), venda de valor zero é cortesia e não conta (R4), só soma valor em reais (R3), venda automática fica fora do total (G1), abertos na posição de hoje (M9), perdidos pelo status atual (M8).</li>
-      <li><b>Só deste painel (não estão na CRN):</b></li>
-      <li>Lead do Café = negócio com etiqueta que começa com <b>CAFE-</b>. Etiqueta nova com esse prefixo entra sozinha.</li>
-      <li>Data do Café = data no nome da etiqueta (CAFE-DDMMAA). Sufixo como -V2 fica na mesma data.</li>
-      <li>Custo = R$ 0,62 por lead <b>por etiqueta</b>: lead com duas etiquetas CAFE- custa duas vezes.</li>
-      <li>Venda do Café = ganho com data igual ou depois da data do Café. Ganho anterior aparece como "Ganho antes" e não entra.</li>
-      <li>ROI = (receita − custo) ÷ custo, no bruto e com multiplicador. No total geral, cada venda conta uma vez só (por isso a soma das linhas pode passar do total).</li>
-    </ul>
-  </div>
+  <div class="sub-nav" id="abas"></div>
+  <div id="conteudo"></div>
 </main>
 <script>
 const brl = v => v==null?'—':v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const brl0 = v => v==null?'—':v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
 const num = v => v==null?'—':v.toLocaleString('pt-BR');
 const dec = v => v==null?'—':v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
-const roi = v => v==null?'—':`<span class="${v>=0?'pos':'neg'}">${dec(v)}</span>`;
+const roiH = v => v==null?'—':`<span class="${v>=0?'pos':'neg'}">${dec(v)}</span>`;
 const dt  = s => s? s.split('-').reverse().join('/') : '—';
 const esc = s => String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let D=null, sel=null;
+const link = (id,t) => `<a class="dl" href="https://boardacademy.pipedrive.com/deal/${id}" target="_blank">${esc(t)}</a>`;
+const r2 = v => Math.round(v*100)/100;
+const MESES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const nomeMes = k => k==='sem-data' ? 'Sem data' : `${MESES[+k.slice(5,7)-1]} ${k.slice(0,4)}`;
+const ABAS = [['resumo','Resumo por etiqueta'],['ganhos','Ganhos'],['abertos','Abertos'],['perdidos','Perdidos'],['leads','Todos os leads']];
+let D=null; const estado={mes:'geral',aba:'resumo',etq:'todas'};
 
 async function carregar(forcar){
   const b=document.getElementById('btn'); b.disabled=true; b.textContent='Atualizando…';
   document.getElementById('erro').innerHTML='';
   try{
-    const r=await fetch('/api/dados'+(forcar?'?forcar=1':''));
-    const j=await r.json();
+    const r=await fetch('/api/dados'+(forcar?'?forcar=1':'')); const j=await r.json();
     if(j.erro) throw new Error(j.erro);
     D=j; render();
   }catch(e){ document.getElementById('erro').innerHTML=`<div class="aviso">Não consegui carregar: ${esc(e.message)}</div>`; }
   b.disabled=false; b.textContent='Atualizar painel';
 }
 
-function render(){
-  const t=D.total;
-  document.getElementById('carimbo').textContent =
-    `CRN ${D.crn} · Vendas: data de ganho ≥ data do Café · Valor: bruto e c/ multiplicador · Abertos: posição atual · Recorte: todos os donos · Custo: R$ ${dec(D.custo_lead)}/lead por etiqueta · Busca desde ${D.busca_desde} · Atualizado: ${D.atualizado}`;
-  const k=[
-    ['Leads únicos',num(t.leads_unicos),`${num(t.etiquetagens)} etiquetagens`],
-    ['Custo',brl(t.custo),`${num(t.etiquetagens)} × R$ ${dec(D.custo_lead)}`],
-    ['Vendas',num(t.vendas),''],
-    ['Receita bruta',brl0(t.receita_bruta),''],
-    ['Receita c/ mult.',brl0(t.receita_mult),''],
-    ['ROI bruto',roi(t.roi_bruto),'(receita − custo) ÷ custo'],
-    ['ROI c/ mult.',roi(t.roi_mult),''],
-    ['Abertos / Perdidos',`${num(t.abertos)} / ${num(t.perdidos)}`,'posição atual'],
-  ];
-  document.getElementById('kpis').innerHTML=k.map(([l,v,s])=>`<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join('');
-  const tb=document.querySelector('#tab tbody');
-  tb.innerHTML=D.etiquetas.map(L=>`<tr class="et ${sel===L.id?'sel':''}" onclick="detalhe(${L.id})">
-    <td>${esc(L.etiqueta)}</td><td>${dt(L.data)}</td><td>${num(L.leads)}</td><td>${brl(L.custo)}</td>
-    <td>${num(L.vendas)}</td><td>${dec(L.conversao)}</td><td>${brl(L.receita_bruta)}</td><td>${brl(L.receita_mult)}</td>
-    <td>${roi(L.roi_bruto)}</td><td>${roi(L.roi_mult)}</td><td>${num(L.abertos)}</td><td>${num(L.perdidos)}</td>
-    <td>${num(L.ganho_antes)}</td><td>${num(L.fora_total)}</td></tr>`).join('');
-  document.querySelector('#tab tfoot').innerHTML=`<tr><td>Total (venda única)</td><td></td><td>${num(t.etiquetagens)}</td><td>${brl(t.custo)}</td>
-    <td>${num(t.vendas)}</td><td></td><td>${brl(t.receita_bruta)}</td><td>${brl(t.receita_mult)}</td><td>${roi(t.roi_bruto)}</td><td>${roi(t.roi_mult)}</td>
-    <td>${num(t.abertos)}</td><td>${num(t.perdidos)}</td><td></td><td></td></tr>`;
-  if(sel) detalhe(sel,true);
+// ── Recorte da visão (mês + etiqueta) ───────────────────────
+const mesDe = L => L.data ? L.data.slice(0,7) : 'sem-data';
+function visao(){
+  let tags = D.etiquetas.filter(L => estado.mes==='geral' || mesDe(L)===estado.mes);
+  if(estado.etq!=='todas') tags = tags.filter(L=>String(L.id)===estado.etq);
+  const nomes = new Set(tags.map(L=>L.etiqueta));
+  const leads = tags.flatMap(L=>L.lista.map(x=>({...x, etiqueta:L.etiqueta, data_cafe:L.data})));
+  const unicos = new Map(); leads.forEach(x=>unicos.set(x.id,x));
+  const vendas = D.vendas.filter(v=>v.etiquetas.some(n=>nomes.has(n)))
+    .map(v=>({...v, etq_txt:v.etiquetas.filter(n=>nomes.has(n)).join(' + ')}));
+  const custo = r2(tags.reduce((a,L)=>a+L.custo,0));
+  const rb = r2(vendas.reduce((a,v)=>a+v.bruto,0)), rm = r2(vendas.reduce((a,v)=>a+v.mult,0));
+  const u = [...unicos.values()];
+  return {tags, leads, vendas, custo, rb, rm,
+    etiquetagens: tags.reduce((a,L)=>a+L.leads,0), leadsUnicos: u.length,
+    abertos: u.filter(x=>x.situacao==='Aberto'), perdidos: u.filter(x=>x.situacao==='Perdido'),
+    roiB: custo? r2((rb-custo)/custo):null, roiM: custo? r2((rm-custo)/custo):null};
 }
 
-function detalhe(id,manter){
-  if(!manter && sel===id){ sel=null; document.getElementById('detalhe').innerHTML=''; render(); return; }
-  const L=D.etiquetas.find(x=>x.id===id); if(!L) return;
-  if(sel!==id){ sel=id; render(); return; }
-  const lin = arr => arr.length? arr.map(([k,v])=>`<tr><td>${esc(k)}</td><td>${num(v)}</td></tr>`).join('') : '<tr><td colspan="2" class="tl">—</td></tr>';
-  document.getElementById('detalhe').innerHTML=`
-  <div class="det">
-    <div class="card"><h2>${esc(L.etiqueta)} · Abertos por funil e etapa</h2><table><thead><tr><th>Funil · Etapa</th><th>Leads</th></tr></thead><tbody>${lin(L.por_etapa)}</tbody></table></div>
-    <div class="card"><h2>${esc(L.etiqueta)} · Perdidos por motivo</h2><table><thead><tr><th>Motivo</th><th>Leads</th></tr></thead><tbody>${lin(L.por_motivo)}</tbody></table></div>
-  </div>
-  <div class="card"><h2>${esc(L.etiqueta)} · Leads (${num(L.leads)})</h2>
-    <input type="search" placeholder="Buscar negócio ou dono…" oninput="filtrar(this.value)">
-    <table id="lista"><thead><tr><th>Negócio</th><th class="tl">Dono</th><th class="tl">Funil · Etapa</th><th class="tl">Situação</th><th>Valor bruto</th><th>Valor c/ mult.</th><th>Ganho</th><th>Perda</th></tr></thead>
-    <tbody>${L.lista.map(x=>`<tr><td><a href="https://boardacademy.pipedrive.com/deal/${x.id}" target="_blank">${esc(x.titulo)}</a></td>
-      <td class="tl">${esc(x.dono)}</td><td class="tl">${esc(x.funil)} · ${esc(x.etapa)}</td>
-      <td class="tl"><span class="tag t-${esc(x.situacao.split(' ')[0])}">${esc(x.situacao)}</span></td>
-      <td>${brl(x.bruto)}</td><td>${brl(x.mult)}</td><td>${dt(x.ganho)}</td><td>${dt(x.perda)}</td></tr>`).join('')}</tbody></table></div>`;
+function render(){
+  const meses=[...new Set(D.etiquetas.map(mesDe))].sort();
+  if(estado.mes!=='geral' && !meses.includes(estado.mes)) estado.mes='geral';
+  document.getElementById('meses').innerHTML = [['geral','Visão geral'],...meses.map(m=>[m,nomeMes(m)])]
+    .map(([k,n])=>`<a class="${estado.mes===k?'on':''}" onclick="estado.mes='${k}';estado.etq='todas';render()">${n}</a>`).join('');
+  const doMes = D.etiquetas.filter(L => estado.mes==='geral' || mesDe(L)===estado.mes);
+  if(estado.etq!=='todas' && !doMes.some(L=>String(L.id)===estado.etq)) estado.etq='todas';
+  document.getElementById('fEtq').innerHTML = `<option value="todas">Todas (${doMes.length})</option>` +
+    doMes.map(L=>`<option value="${L.id}" ${estado.etq===String(L.id)?'selected':''}>${esc(L.etiqueta)}</option>`).join('');
+  const V=visao(); window._V=V;
+  document.getElementById('carimbo').textContent =
+    `CRN ${D.crn} · Vendas: data de ganho ≥ data do Café · Valor: bruto e c/ multiplicador · Abertos: posição atual · Recorte: todos os donos · Mês = mês do Café da etiqueta · Custo: R$ ${dec(D.custo_lead)}/lead por etiqueta · Atualizado: ${D.atualizado}`;
+  document.getElementById('fInfo').textContent = `${nomeVisao()} · ${num(V.tags.length)} etiqueta(s)`;
+  const k=[
+    ['Leads únicos',num(V.leadsUnicos),`${num(V.etiquetagens)} etiquetagens`],
+    ['Custo',brl(V.custo),`${num(V.etiquetagens)} × R$ ${dec(D.custo_lead)}`],
+    ['Vendas',num(V.vendas.length),'cada venda uma vez'],
+    ['Receita bruta',brl0(V.rb),''],
+    ['Receita c/ mult.',brl0(V.rm),''],
+    ['ROI bruto',roiH(V.roiB),'(receita − custo) ÷ custo'],
+    ['ROI c/ mult.',roiH(V.roiM),''],
+    ['Abertos / Perdidos',`${num(V.abertos.length)} / ${num(V.perdidos.length)}`,'posição atual'],
+  ];
+  document.getElementById('kpis').innerHTML=k.map(([l,v,s])=>`<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join('');
+  document.getElementById('abas').innerHTML = ABAS.map(([k,n])=>`<a class="${estado.aba===k?'on':''}" onclick="estado.aba='${k}';render()">${n}</a>`).join('');
+  document.getElementById('conteudo').innerHTML = ({resumo:abaResumo,ganhos:abaGanhos,abertos:abaAbertos,perdidos:abaPerdidos,leads:abaLeads})[estado.aba](V);
 }
-function filtrar(q){ q=q.toLowerCase(); document.querySelectorAll('#lista tbody tr').forEach(tr=>tr.style.display=tr.textContent.toLowerCase().includes(q)?'':'none'); }
+const nomeVisao = () => (estado.mes==='geral'?'Visão geral':nomeMes(estado.mes)) + (estado.etq!=='todas' ? ' · '+D.etiquetas.find(L=>String(L.id)===estado.etq).etiqueta : '');
+const cab = (titulo, sub, exp) => `<div class="card-h"><h2>${titulo} <span class="sub">${sub||''}</span></h2>${exp?`<button class="sec" onclick='${exp}'>⬇ Exportar ${titulo.toLowerCase()} (Excel)</button>`:''}</div>`;
+const vazio = n => `<tr><td colspan="${n}" class="vazio">Nada aqui nesta visão.</td></tr>`;
+
+// ── Abas ─────────────────────────────────────────────────────
+function abaResumo(V){
+  const linhas = V.tags.map(L=>`<tr><td><a class="dl" onclick="estado.etq='${L.id}';estado.aba='ganhos';render()" style="cursor:pointer">${esc(L.etiqueta)}</a></td><td>${dt(L.data)}</td>
+    <td>${num(L.leads)}</td><td>${brl(L.custo)}</td><td>${num(L.vendas)}</td><td>${dec(L.conversao)}</td><td>${brl(L.receita_bruta)}</td>
+    <td>${brl(L.receita_mult)}</td><td>${roiH(L.roi_bruto)}</td><td>${roiH(L.roi_mult)}</td><td>${num(L.abertos)}</td><td>${num(L.perdidos)}</td>
+    <td>${num(L.ganho_antes)}</td><td>${num(L.fora_total)}</td></tr>`).join('') || vazio(14);
+  return `<div class="card">${cab('Resumo por etiqueta','(clique na etiqueta para ver os ganhos dela)','exportar("resumo")')}
+  <div class="rol"><table><thead><tr><th>Etiqueta</th><th>Data do Café</th><th>Leads</th><th>Custo</th><th>Vendas</th><th>Conv. %</th>
+    <th>Receita bruta</th><th>Receita c/ mult.</th><th>ROI bruto</th><th>ROI c/ mult.</th><th>Abertos</th><th>Perdidos</th><th>Ganho antes</th><th>Fora do total</th></tr></thead>
+  <tbody>${linhas}</tbody><tfoot><tr><td>Total (venda única)</td><td></td><td>${num(V.etiquetagens)}</td><td>${brl(V.custo)}</td><td>${num(V.vendas.length)}</td><td></td>
+    <td>${brl(V.rb)}</td><td>${brl(V.rm)}</td><td>${roiH(V.roiB)}</td><td>${roiH(V.roiM)}</td><td>${num(V.abertos.length)}</td><td>${num(V.perdidos.length)}</td><td></td><td></td></tr></tfoot></table></div></div>
+  <div class="card"><div class="card-h"><h2>Regras deste painel</h2></div><ul class="regras">
+    <li><b>Regras oficiais da CRN:</b> fuso de Brasília (R0), venda de valor zero é cortesia e não conta (R4), só soma valor em reais (R3), venda automática fica fora do total (G1), produto (G2), parcelas (G5), abertos na posição de hoje (M9), perdidos pelo status atual (M8).</li>
+    <li><b>Só deste painel (não estão na CRN):</b></li>
+    <li>Lead do Café = negócio com etiqueta que começa com <b>CAFE-</b>. Etiqueta nova com esse prefixo entra sozinha.</li>
+    <li>Data do Café = data no nome da etiqueta (CAFE-DDMMAA). Sufixo como -V2 fica na mesma data. A aba do mês segue a data do Café.</li>
+    <li>Custo = R$ 0,62 por lead <b>por etiqueta</b>: lead com duas etiquetas CAFE- custa duas vezes.</li>
+    <li>Venda do Café = ganho com data igual ou depois da data do Café. Ganho anterior aparece como "Ganho antes" e não entra.</li>
+    <li>ROI = (receita − custo) ÷ custo, no bruto e com multiplicador. No total, cada venda conta uma vez só (a soma das linhas pode passar do total).</li>
+  </ul></div>`;
+}
+function abaGanhos(V){
+  const l = V.vendas.map(v=>`<tr><td>${link(v.id,v.titulo)}</td><td class="tl" style="white-space:normal;min-width:140px">${esc(v.etq_txt)}</td>
+    <td>${dt(v.data_cafe)}</td><td>${dt(v.ganho)}</td><td>${num(v.dias)}</td><td class="tl">${esc(v.closer)}</td><td class="tl">${esc(v.sdr)}</td>
+    <td class="tl">${esc(v.produto)}</td><td>${num(v.parcelas)}</td><td class="tl">${esc(v.funil)}</td><td>${brl(v.bruto)}</td><td>${brl(v.mult)}</td></tr>`).join('') || vazio(12);
+  return `<div class="card">${cab('Ganhos',`(${num(V.vendas.length)} vendas · ${brl(V.rb)} bruto · ${brl(V.rm)} c/ mult.)`,'exportar("ganhos")')}
+  <div class="rol"><table><thead><tr><th>Negócio</th><th class="tl">Etiqueta(s)</th><th>Data do Café</th><th>Data do ganho</th><th>Dias até a venda</th>
+    <th class="tl">Closer</th><th class="tl">SDR</th><th class="tl">Produto</th><th>Parcelas</th><th class="tl">Funil</th><th>Valor bruto</th><th>Valor c/ mult.</th></tr></thead>
+  <tbody>${l}</tbody></table></div></div>`;
+}
+const agrupa = (arr,f) => Object.entries(arr.reduce((a,x)=>(a[f(x)]=(a[f(x)]||0)+1,a),{})).sort((a,b)=>b[1]-a[1]);
+const tabGrupo = (tit,arr) => `<table><thead><tr><th>${tit}</th><th>Leads</th></tr></thead><tbody>${arr.map(([k,v])=>`<tr><td>${esc(k)}</td><td>${num(v)}</td></tr>`).join('')||vazio(2)}</tbody></table>`;
+function abaAbertos(V){
+  return `<div class="card">${cab('Abertos',`(${num(V.abertos.length)} leads · posição de hoje)`,'exportar("abertos")')}
+  <div class="dois" style="padding:14px"><div>${tabGrupo('Funil',agrupa(V.abertos,x=>x.funil))}</div><div class="rol" style="max-height:340px">${tabGrupo('Funil · Etapa',agrupa(V.abertos,x=>`${x.funil} · ${x.etapa}`))}</div></div>
+  ${listaLeads(V.abertos,false)}</div>`;
+}
+function abaPerdidos(V){
+  return `<div class="card">${cab('Perdidos',`(${num(V.perdidos.length)} leads)`,'exportar("perdidos")')}
+  <div class="dois" style="padding:14px"><div class="rol" style="max-height:340px">${tabGrupo('Motivo',agrupa(V.perdidos,x=>x.motivo))}</div><div>${tabGrupo('Funil',agrupa(V.perdidos,x=>x.funil))}</div></div>
+  ${listaLeads(V.perdidos,true)}</div>`;
+}
+function listaLeads(arr,perda){
+  return `<div style="padding:0 14px"><input type="search" placeholder="Buscar negócio, dono, etapa…" oninput="filtrar(this)"></div>
+  <div class="rol"><table class="lst"><thead><tr><th>Negócio</th><th class="tl">Etiqueta</th><th class="tl">Dono</th><th class="tl">SDR</th><th class="tl">Funil · Etapa</th>
+    ${perda?'<th class="tl">Motivo</th><th>Data da perda</th>':''}</tr></thead>
+  <tbody>${arr.map(x=>`<tr><td>${link(x.id,x.titulo)}</td><td class="tl">${esc(x.etiqueta)}</td><td class="tl">${esc(x.dono)}</td><td class="tl">${esc(x.sdr)}</td>
+    <td class="tl">${esc(x.funil)} · ${esc(x.etapa)}</td>${perda?`<td class="tl">${esc(x.motivo)}</td><td>${dt(x.perda)}</td>`:''}</tr>`).join('')||vazio(perda?7:5)}</tbody></table></div>`;
+}
+function abaLeads(V){
+  return `<div class="card">${cab('Todos os leads',`(${num(V.leads.length)} etiquetagens · ${num(V.leadsUnicos)} leads únicos)`,'exportar("leads")')}
+  <div style="padding:0 14px"><input type="search" placeholder="Buscar negócio, dono, situação…" oninput="filtrar(this)"></div>
+  <div class="rol"><table class="lst"><thead><tr><th>Negócio</th><th class="tl">Etiqueta</th><th class="tl">Situação</th><th class="tl">Dono</th><th class="tl">SDR</th>
+    <th class="tl">Funil · Etapa</th><th>Valor bruto</th><th>Valor c/ mult.</th><th>Ganho</th><th>Perda</th></tr></thead>
+  <tbody>${V.leads.map(x=>`<tr><td>${link(x.id,x.titulo)}</td><td class="tl">${esc(x.etiqueta)}</td>
+    <td class="tl"><span class="tag t-${esc(x.situacao.split(' ')[0])}">${esc(x.situacao)}</span></td><td class="tl">${esc(x.dono)}</td><td class="tl">${esc(x.sdr)}</td>
+    <td class="tl">${esc(x.funil)} · ${esc(x.etapa)}</td><td>${brl(x.bruto)}</td><td>${brl(x.mult)}</td><td>${dt(x.ganho)}</td><td>${dt(x.perda)}</td></tr>`).join('')||vazio(10)}</tbody></table></div></div>`;
+}
+function filtrar(inp){ const q=inp.value.toLowerCase(); inp.closest('.card').querySelectorAll('table.lst tbody tr').forEach(tr=>tr.style.display=tr.textContent.toLowerCase().includes(q)?'':'none'); }
+
+// ── Exportar Excel (cada aba exporta o que está na tela: mês + etiqueta) ──
+const n2 = v => v==null?null:Number(v);
+const dx = s => s? s.split('-').reverse().join('/') : '';
+function exportar(qual){
+  if(!window.XLSX) return alert('Não consegui carregar o gerador de Excel. Atualize a página.');
+  const V=window._V, wb=XLSX.utils.book_new();
+  const lead = x => ({'Etiqueta':x.etiqueta,'Data do Café':dx(x.data_cafe),'ID':x.id,'Negócio':x.titulo,'Situação':x.situacao,'Dono':x.dono,'SDR':x.sdr,
+    'Funil':x.funil,'Etapa':x.etapa,'Motivo da perda':x.motivo,'Data da perda':dx(x.perda),'Data do ganho':dx(x.ganho),
+    'Valor bruto (R$)':n2(x.bruto),'Valor c/ mult. (R$)':n2(x.mult)});
+  let nome, linhas;
+  if(qual==='resumo'){
+    nome='Resumo por etiqueta';
+    linhas=V.tags.map(L=>({'Etiqueta':L.etiqueta,'Data do Café':dx(L.data),'Leads':L.leads,'Custo (R$)':n2(L.custo),'Vendas':L.vendas,'Conversão %':n2(L.conversao),
+      'Receita bruta (R$)':n2(L.receita_bruta),'Receita c/ mult. (R$)':n2(L.receita_mult),'ROI bruto':n2(L.roi_bruto),'ROI c/ mult.':n2(L.roi_mult),
+      'Abertos':L.abertos,'Perdidos':L.perdidos,'Ganho antes':L.ganho_antes,'Fora do total':L.fora_total}));
+    linhas.push({'Etiqueta':'TOTAL (venda única)','Leads':V.etiquetagens,'Custo (R$)':V.custo,'Vendas':V.vendas.length,'Receita bruta (R$)':V.rb,
+      'Receita c/ mult. (R$)':V.rm,'ROI bruto':V.roiB,'ROI c/ mult.':V.roiM,'Abertos':V.abertos.length,'Perdidos':V.perdidos.length});
+  } else if(qual==='ganhos'){
+    nome='Ganhos';
+    linhas=V.vendas.map(v=>({'ID':v.id,'Negócio':v.titulo,'Etiqueta(s)':v.etq_txt,'Data do Café':dx(v.data_cafe),'Data do ganho':dx(v.ganho),'Dias até a venda':v.dias,
+      'Closer':v.closer,'SDR':v.sdr,'Produto':v.produto,'Parcelas':v.parcelas,'Funil':v.funil,'Valor bruto (R$)':n2(v.bruto),'Valor c/ mult. (R$)':n2(v.mult)}));
+  } else if(qual==='abertos'){ nome='Abertos'; linhas=V.abertos.map(lead); }
+  else if(qual==='perdidos'){ nome='Perdidos'; linhas=V.perdidos.map(lead); }
+  else { nome='Todos os leads'; linhas=V.leads.map(lead); }
+  aba(wb, nome, linhas);
+  aba(wb,'Parâmetros',[{'Painel':'CAFÉ COM CONSELHEIRO','Visão':nomeVisao(),'Atualizado':D.atualizado,'CRN':D.crn,'Custo por lead (R$)':D.custo_lead,
+    'Observação':'Custo por etiqueta; venda = ganho na data do Café ou depois; cada venda conta uma vez; abertos na posição de hoje'}]);
+  const arq = `cafe_com_conselheiro_${nome}_${nomeVisao()}_${D.atualizado.slice(0,10).split('/').reverse().join('-')}`.toLowerCase()
+    .normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9_-]+/g,'_');
+  XLSX.writeFile(wb, arq+'.xlsx');
+}
+function aba(wb, nome, linhas){
+  const ws = XLSX.utils.json_to_sheet(linhas.length?linhas:[{'—':'sem dados nesta visão'}]);
+  const c = Object.keys(linhas[0]||{'—':1});
+  ws['!cols'] = c.map(k=>({wch: Math.min(60, Math.max(k.length+2, ...linhas.slice(0,500).map(r=>String(r[k]??'').length+1)))}));
+  XLSX.utils.book_append_sheet(wb, ws, nome.slice(0,31));
+}
 carregar(false);
 </script>
 </body>
